@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>maXxed Studio | Elite 3D Production & Growth</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/effects.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+</head>
+<body class="overflow-x-hidden">
+    <div id="scrollProgressWrap"><div id="scrollProgress"></div></div>
+
+    <!-- Global background VFX scene (subtle 3D objects + grid) -->
+    <div id="vfxScene" aria-hidden="true">
+        <div class="vfx-grid"></div>
+
+        <!-- Large hero glow objects -->
+        <div class="vfx-obj vfx-shape vfx-orb" data-depth="0.10" style="--size: 560px; top: -160px; left: -200px;"></div>
+        <div class="vfx-obj vfx-shape vfx-orb soft" data-depth="0.06" style="--size: 780px; top: 10%; right: -320px;"></div>
+
+        <!-- Rings for depth -->
+        <div class="vfx-obj vfx-shape vfx-ring" data-depth="0.14" style="--size: 560px; top: 36%; left: -200px;"></div>
+        <div class="vfx-obj vfx-shape vfx-ring" data-depth="0.08" style="--size: 360px; top: 78%; left: 22%; opacity: 0.32; animation-duration: 26s;"></div>
+        <div class="vfx-obj vfx-shape vfx-ring" data-depth="0.11" style="--size: 420px; top: 122%; right: -180px; opacity: 0.35; animation-duration: 22s;"></div>
+
+        <!-- Cubes / panels -->
+        <div class="vfx-obj vfx-cube" data-depth="0.18" style="width: 220px; height: 220px; top: 72%; right: -80px;"></div>
+        <div class="vfx-obj vfx-cube" data-depth="0.12" style="width: 160px; height: 160px; top: 18%; left: 58%; transform: rotate(-12deg);"></div>
+        <div class="vfx-obj vfx-cube" data-depth="0.09" style="width: 130px; height: 130px; top: 140%; left: -40px; transform: rotate(22deg); opacity: 0.45;"></div>
+        <div class="vfx-obj vfx-cube" data-depth="0.15" style="width: 190px; height: 190px; top: 168%; left: 62%; transform: rotate(-18deg); opacity: 0.55;"></div>
+
+        <!-- Mid-page soft orbs -->
+        <div class="vfx-obj vfx-shape vfx-orb soft" data-depth="0.07" style="--size: 520px; top: 92%; left: 12%; opacity: 0.45; animation-duration: 10s;"></div>
+        <div class="vfx-obj vfx-shape vfx-orb" data-depth="0.05" style="--size: 620px; top: 150%; right: 6%; opacity: 0.38; animation-duration: 11s;"></div>
+
+        <!-- Tiny sparks sprinkled through the scroll -->
+        <div class="vfx-obj vfx-spark" data-depth="0.20" style="--size: 12px; top: 28%; left: 14%; animation-delay: 0.2s;"></div>
+        <div class="vfx-obj vfx-spark" data-depth="0.18" style="--size: 10px; top: 42%; left: 78%; animation-delay: 1.1s;"></div>
+        <div class="vfx-obj vfx-spark" data-depth="0.22" style="--size: 14px; top: 64%; left: 46%; animation-delay: 0.6s;"></div>
+        <div class="vfx-obj vfx-spark" data-depth="0.16" style="--size: 9px; top: 108%; left: 22%; animation-delay: 0.9s;"></div>
+        <div class="vfx-obj vfx-spark" data-depth="0.19" style="--size: 11px; top: 132%; left: 84%; animation-delay: 1.4s;"></div>
+        <div class="vfx-obj vfx-spark" data-depth="0.17" style="--size: 10px; top: 176%; left: 36%; animation-delay: 0.4s;"></div>
+        <div class="vfx-obj vfx-spark" data-depth="0.21" style="--size: 12px; top: 192%; left: 70%; animation-delay: 1.8s;"></div>
+    </div>
+
+    <div class="color-grade-overlay"></div>
+
+    <!-- Viewport-Fixed UI -->
+    <nav class="fixed top-0 w-full z-[100] px-6 py-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass px-8 py-4">
+            <div class="text-2xl font-bold tracking-tighter flex items-center gap-3 brand-font">
+                <div class="w-10 h-10 bg-black rounded-xl flex items-center justify-center border border-accent/30 shadow-[0_0_20px_rgba(251,191,36,0.25)]">
+                    <img src="https://i.ibb.co/JjNJCKJJ/Logo-No-BG.png" alt="maXxed Studio logo" class="w-7 h-7 object-contain" />
+                </div>
+                maXxed <span class="text-gray-500 font-light">Studio</span>
+            </div>
+            <div class="hidden md:flex gap-10 items-center">
+                <a href="#services" class="relative nav-link text-sm font-semibold text-gray-400 hover:text-white transition uppercase tracking-widest">Solutions</a>
+                <a href="#grading" class="relative nav-link text-sm font-semibold text-gray-400 hover:text-white transition uppercase tracking-widest">Showcase</a>
+                <a href="#growth" class="relative nav-link text-sm font-semibold text-gray-400 hover:text-white transition uppercase tracking-widest">Growth</a>
+                <a href="#pricing" class="relative nav-link text-sm font-semibold text-gray-400 hover:text-white transition uppercase tracking-widest">Pricing</a>
+                <a href="#pricing" class="bg-white text-black px-8 py-3 rounded-xl text-sm font-bold transition-all transform hover:scale-105 hover:bg-accent active:scale-95 shadow-xl inline-block">
+                    KICKSTART PROJECT
+                </a>
+            </div>
+            <button class="md:hidden text-2xl text-accent" id="menuBtn">
+                <i class="fas fa-bars-staggered"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Floating maXxed OS Badge (Always visible across all pages/scrolls) -->
+
+
+    <!-- Scrollable 3D Perspective Context -->
+    <div class="perspective-container relative z-10">
+        <!-- Hero Section -->
+        <section class="relative hero-gradient flex items-center justify-center overflow-hidden" style="width: 100%; height: 900px;">
+        <div class="mx-auto grid lg:grid-cols-2 gap-20 items-center px-6" style="max-width: 1080px;">
+            <div class="space-y-8">
+                <div class="space-y-0">
+                    <span class="inline-block px-5 py-2 rounded-full border border-yellow-500/20 bg-yellow-500/5 text-accent text-xs font-bold tracking-[0.2em] uppercase mb-4">
+                        <i class="fas fa-sparkles mr-2"></i> THE CREATIVE ELITE
+                    </span>
+                    <h1 class="text-6xl md:text-8xl font-extrabold leading-[0.8] tracking-tighter mb-4">
+                        maXxed <br/>
+                        <span class="yellow-gradient-text text-glow">Studio.</span>
+                    </h1>
+                    <p class="text-2xl md:text-3xl text-white font-extrabold tracking-tight uppercase leading-none mt-4">
+                        MAXXED QUALITY,<span class="text-accent">MAXXED GROWTH</span>
+                    </p>
+                </div>
+                
+                <p class="text-lg md:text-xl text-gray-400 max-w-xl leading-relaxed font-light mt-2">
+                    We don't just edit videos. We engineer visual experiences using hyper-realistic 3D and elite color grading to dominate your market.
+                </p>
+                
+                <div class="flex flex-col gap-4">
+                    <div class="flex flex-wrap gap-8">
+                        <a href="https://drive.google.com/drive/folders/1E0rRu4Gy6XP55q3kemhDHthGp2J9ZzGS?usp=sharing" target="_blank" class="px-12 py-6 glass text-xl font-black rounded-2xl hover:bg-white/5 transition-all border-white/10 tracking-wide uppercase inline-flex items-center gap-4">
+                            <i class="fas fa-play-circle"></i> View Showreel
+                        </a>
+                        <button id="getFreeAudit" class="get-audit-btn">
+                            GET FREE AUDIT
+                        </button>
+                    </div>
+                    <p style="color:#9ca3af;font-size:16px;margin-top:8px" class="font-medium">
+                        ✔ No spam &nbsp;•&nbsp; ✔ 24–48 hour response &nbsp;•&nbsp; ✔ Actionable insights
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-8 pt-10 border-t border-white/5">
+                    <div class="relative w-14 h-14 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-accent rounded-full animate-ping opacity-20"></div>
+                        <div class="w-4 h-4 bg-accent rounded-full shadow-[0_0_20px_#fbbf24]"></div>
+                    </div>
+                    <p class="text-lg text-gray-500 tracking-wide leading-relaxed">Built for <span class="text-white font-bold">startups & creators</span> who want premium output.<br/>Let’s ship your first <span class="text-accent">MAXXED</span> campaign.</p>
+                </div>
+            </div>
+            <div class="relative hidden lg:block h-[700px]" style="margin-top: -120px;">
+                <div class="absolute -top-40 -right-20 w-[600px] h-[600px] bg-yellow-500/10 rounded-full blur-[150px]"></div>
+                <!-- Soft neutral glow behind the model (premium, not overly colorful) -->
+                <div class="absolute top-1/4 right-10 w-[520px] h-[520px] rounded-full blur-[150px] opacity-60 pointer-events-none"
+                     style="background: radial-gradient(circle at 30% 30%, rgba(251,191,36,0.22), rgba(254,243,199,0.10) 45%, rgba(0,0,0,0) 75%);"></div>
+
+                <div class="w-full h-full relative z-10 overflow-visible">
+                    <!-- Three.js Hero Container -->
+                    <div id="hero3dContainer" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+                    
+                    <!-- Floating Data Points (Spline style) -->
+                    <div class="absolute top-1/4 -right-10 glass p-4 floating-slow z-20">
+                        <div class="text-[10px] text-accent font-black tracking-widest uppercase mb-1">Reality Engine</div>
+                        <div class="text-xl font-bold">4K RENDERING</div>
+                    </div>
+                    <div class="absolute bottom-1/4 -left-10 glass p-4 floating z-20" style="animation-delay: 1s;">
+                        <div class="text-[10px] text-accent font-black tracking-widest uppercase mb-1">Neural Core</div>
+                        <div class="text-xl font-bold">SMART VFX</div>
+                    </div>
+                    
+                    <div class="absolute bottom-10 right-10 z-30">
+                        <div class="glass px-6 py-3 text-[10px] font-bold tracking-[0.4em] uppercase border-accent/30 text-accent animate-pulse">
+                            Interactive 3D Workspace
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Grading Showcase Section -->
+    <section id="grading" class="py-32 px-6 border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tighter">Cinematic <span class="text-accent">Color Science.</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto font-light text-lg">Move the slider to see how our elite color grading transforms raw footage into high-end cinematic gold.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-1 gap-10">
+                <div class="glass p-4">
+                    <div class="comparison-slider h-[600px]" id="mainSlider">
+                        <div class="comparison-image image-before" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=2000'); filter: sepia(0.5) contrast(0.8) brightness(0.8);"></div>
+                        <div class="comparison-image image-after" id="mainSliderAfter" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=2000');"></div>
+                        <div class="slider-handle" id="mainSliderHandle"></div>
+                        <div class="absolute top-10 left-10 z-30 bg-black/50 backdrop-blur-md px-6 py-2 rounded-full border border-white/10">
+                            <span class="text-xs font-bold tracking-[0.2em]">RAW FOOTAGE</span>
+                        </div>
+                        <div class="absolute top-10 right-10 z-30 bg-accent/20 backdrop-blur-md px-6 py-2 rounded-full border border-accent/50">
+                            <span class="text-xs font-bold tracking-[0.2em] text-accent">MAXXED GRADE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Enhanced Visuals Section -->
+    <section id="ai-visuals" class="py-32 px-6 relative overflow-hidden">
+        <!-- Background VFX for this section -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="space-y-8 reveal-3d">
+                    <span class="inline-block px-5 py-2 rounded-full border border-accent/20 bg-accent/5 text-accent text-xs font-bold tracking-[0.2em] uppercase">
+                        <i class="fas fa-microchip mr-2"></i> Next-Gen Intelligence
+                    </span>
+                    <h2 class="text-6xl md:text-8xl font-extrabold tracking-tighter leading-none">AI Powered <br/><span class="text-accent">Reality.</span></h2>
+                    <p class="text-gray-400 text-xl font-light leading-relaxed">We leverage neural networks to upscale images, automate complex motion graphics, and perform high-speed frame interpolation. Faster delivery, elite precision.</p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass p-6 border-white/5 hover:border-accent/30 transition-all group">
+                            <i class="fas fa-image text-accent text-3xl mb-4 group-hover:scale-110 transition-transform"></i>
+                            <h4 class="font-bold text-lg mb-2">Neural Upscaling</h4>
+                            <p class="text-sm text-gray-500">Transforming 1080p into crisp 4K with AI detail recovery.</p>
+                        </div>
+                        <div class="glass p-6 border-white/5 hover:border-accent/30 transition-all group">
+                            <i class="fas fa-bezier-curve text-accent text-3xl mb-4 group-hover:scale-110 transition-transform"></i>
+                            <h4 class="font-bold text-lg mb-2">Smart Motion</h4>
+                            <p class="text-sm text-gray-500">Auto-tracking and generative rotoscoping for perfect VFX.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative reveal-3d">
+                    <div class="glass relative group h-[600px] flex items-center justify-center overflow-hidden">
+                        <!-- Three.js Container -->
+                        <div id="ai3dContainer" class="absolute inset-0 w-full h-full z-0"></div>
+                        
+                        <!-- 3D AI Neural UI Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <!-- Outer rotating ring -->
+                            <div class="absolute w-96 h-96 border border-accent/20 rounded-full animate-spin" style="animation-duration: 30s;"></div>
+                            
+                            <!-- Central AI info -->
+                            <div class="absolute z-10 text-center bg-black/40 backdrop-blur-xl p-8 rounded-full border border-white/10 shadow-2xl">
+                                <div id="aiIconContainer" class="text-5xl mb-3 transform transition-all duration-500">
+                                    <i class="fas fa-clapperboard text-accent"></i>
+                                </div>
+                                <div id="aiContextLabel" class="text-[10px] font-black tracking-[0.4em] text-accent uppercase">Neural Core</div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Processing lines -->
+                        <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-30 animate-pulse"></div>
+                        <div class="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-30 animate-pulse" style="animation-delay: 0.5s;"></div>
+                        
+                        <!-- Data grid overlay -->
+                        <div class="absolute inset-0 pointer-events-none opacity-5">
+                            <svg class="w-full h-full" preserveAspectRatio="none">
+                                <rect width="100%" height="100%" fill="url(#grid)" />
+                            </svg>
+                        </div>
+
+                        <!-- Status Badge -->
+                        <div class="absolute top-6 right-6">
+                            <div class="glass px-4 py-1 text-[8px] font-bold tracking-[0.3em] uppercase border-accent/30 text-accent flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
+                                Real-time AI Rendering
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: 3D Render Workflow Section -->
+    <section id="3d-workflow" class="py-32 px-6 relative overflow-hidden">
+        <div class="absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="glass p-4 group relative">
+                        <div class="comparison-slider h-[500px]" id="renderSlider">
+                            <div class="comparison-image image-before" style="background-image: url('https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=1500'); filter: contrast(1.5) grayscale(1) invert(0.1);"></div>
+                            <div class="comparison-image image-after" id="renderSliderAfter" style="background-image: url('https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=1500');"></div>
+                            <div class="slider-handle" id="renderSliderHandle"></div>
+                            <div class="absolute inset-0 pointer-events-none border-4 border-accent/20 rounded-3xl group-hover:border-accent transition-colors duration-500"></div>
+                        </div>
+                        <!-- Depth Layers -->
+                        <div class="absolute -top-10 -left-10 w-32 h-32 glass flex items-center justify-center rotate-12 group-hover:rotate-0 transition-transform duration-700">
+                             <i class="fas fa-cube text-4xl text-accent"></i>
+                        </div>
+                        <div class="absolute -bottom-10 -right-10 w-40 h-40 glass flex flex-col items-center justify-center -rotate-12 group-hover:rotate-0 transition-transform duration-700">
+                             <span class="text-3xl font-black text-white">4K</span>
+                             <span class="text-[10px] text-accent font-bold tracking-[0.3em]">RENDER</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 space-y-8">
+                    <span class="text-accent font-black tracking-[0.4em] uppercase text-xs">Behind the Scenes</span>
+                    <h2 class="text-6xl md:text-8xl font-extrabold tracking-tighter leading-none">The <span class="text-glow">Blueprint</span> of Reality.</h2>
+                    <p class="text-gray-400 text-xl font-light leading-relaxed">From skeletal wireframes to hyper-realistic physics simulations. We don't just render objects; we create digital matter that responds to light and gravity with absolute precision.</p>
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-6 p-6 glass border-white/5 hover:border-accent/30 transition-all">
+                            <div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent">
+                                <i class="fas fa-film"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Cinematic Transitions</h4>
+                                <p class="text-sm text-gray-500">Seamless cuts & effects that keep viewers hooked for maximum retention.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6 p-6 glass border-white/5 hover:border-accent/30 transition-all">
+                            <div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent">
+                                <i class="fas fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">AI-Powered Enhancement</h4>
+                                <p class="text-sm text-gray-500">4K upscaling, auto color correction & smart audio sync in seconds.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Vault: Infinite Scrolling Gallery -->
+    <section class="py-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col items-center text-center mb-24">
+                <h2 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tighter">The <span class="text-accent">Project Vault.</span></h2>
+                <p class="text-gray-500 max-w-xl font-light">Explore our latest high-impact deliverables in an interactive 3D space.</p>
+            </div>
+        </div>
+        
+        <!-- Infinite Scroll Container -->
+        <div class="relative">
+            <!-- Gradient Fades -->
+            <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#030303] to-transparent z-20 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#030303] to-transparent z-20 pointer-events-none"></div>
+            
+            <!-- Scrolling Track -->
+            <div class="vault-scroll-container flex gap-8" style="width: max-content;">
+                <!-- First Set of Cards -->
+                <div class="vault-card glass w-72 aspect-[9/16] relative overflow-hidden group cursor-pointer flex-shrink-0" 
+                     data-images='["https://images.unsplash.com/photo-1488229297570-58520851e868?auto=format&fit=crop&q=80&w=1200", "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1200", "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=1200", "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&q=80&w=1200"]'>
+                    <video class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-80 transition-opacity duration-700" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1488229297570-58520851e868?auto=format&fit=crop&q=80&w=1200">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-circuit-board-animation-3171-large.mp4" type="video/mp4">
+                    </video>
+                    <img src="https://images.unsplash.com/photo-1488229297570-58520851e868?auto=format&fit=crop&q=80&w=1200" class="vault-img absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-0 transition-opacity duration-700" alt="Tech Revolution preview">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-6 right-6">
+                        <p class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-2">Social Reel</p>
+                        <h4 class="text-xl font-black text-white leading-none">TECH REVOLUTION</h4>
+                    </div>
+                </div>
+                <div class="vault-card glass w-72 aspect-[9/16] relative overflow-hidden group cursor-pointer flex-shrink-0"
+                     data-images='["https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1634128221889-82ed6efebfc3?auto=format&fit=crop&q=80&w=800"]'>
+                    <video class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-80 transition-opacity duration-700" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=800">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-glitter-particles-in-slow-motion-4264-large.mp4" type="video/mp4">
+                    </video>
+                    <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=800" class="vault-img absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-0 transition-opacity duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-6 right-6">
+                        <p class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-2">3D Render</p>
+                        <h4 class="text-xl font-black text-white leading-none">CYBER PUNK UI</h4>
+                    </div>
+                </div>
+                <div class="vault-card glass w-72 aspect-[9/16] relative overflow-hidden group cursor-pointer flex-shrink-0"
+                     data-images='["https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=800"]'>
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800" class="vault-img absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-100 transition-opacity duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-6 right-6">
+                        <p class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-2">Case Study</p>
+                        <h4 class="text-xl font-black text-white leading-none">MARKET DOMINATION</h4>
+                    </div>
+                </div>
+                <div class="vault-card glass w-72 aspect-[9/16] relative overflow-hidden group cursor-pointer flex-shrink-0"
+                     data-images='["https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&q=80&w=800"]'>
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=800" class="vault-img absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-100 transition-opacity duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-6 right-6">
+                        <p class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-2">Motion Graphics</p>
+                        <h4 class="text-xl font-black text-white leading-none">ABSTRACT FLOW</h4>
+                    </div>
+                </div>
+                <div class="vault-card glass w-72 aspect-[9/16] relative overflow-hidden group cursor-pointer flex-shrink-0"
+                     data-images='["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1557682250-33bd709cbe85?auto=format&fit=crop&q=80&w=800"]'>
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800" class="vault-img absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-100 transition-opacity duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-6 right-6">
+                        <p class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-2">Brand Film</p>
+                        <h4 class="text-xl font-black text-white leading-none">LUXURY ESSENCE</h4>
+                    </div>
+                </div>
+                <div class="vault-card glass w-72 aspect-[9/16] relative overflow-hidden group cursor-pointer flex-shrink-0"
+                     data-images='["https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&q=80&w=800"]'>
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=800" class="vault-img absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-100 transition-opacity duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-6 right-6">
+                        <p class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-2">Product Viz</p>
+                        <h4 class="text-xl font-black text-white leading-none">NEON DREAMS</h4>
+                    </div>
+                </div>
+                <div class="vault-card glass w-72 aspect-[9/16] relative overflow-hidden group cursor-pointer flex-shrink-0"
+                     data-images='["https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&q=80&w=800"]'>
+                    <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&q=80&w=800" class="vault-img absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-100 transition-opacity duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-6 right-6">
+                        <p class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-2">Documentary</p>
+                        <h4 class="text-xl font-black text-white leading-none">CINEMA GRADE</h4>
+                    </div>
+                </div>
+                <div class="vault-card glass w-72 aspect-[9/16] relative overflow-hidden group cursor-pointer flex-shrink-0"
+                     data-images='["https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1550684847-75bdda21cc95?auto=format&fit=crop&q=80&w=800"]'>
+                    <img src="https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&q=80&w=800" class="vault-img absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-100 transition-opacity duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-6 right-6">
+                        <p class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-2">VFX</p>
+                        <h4 class="text-xl font-black text-white leading-none">PARTICLE STORM</h4>
+                    </div>
+                </div>
+                <!-- Loop set (simple repeat of data-images) -->
+                <div class="vault-card glass w-72 aspect-[9/16] relative overflow-hidden group cursor-pointer flex-shrink-0" data-images='["https://images.unsplash.com/photo-1488229297570-58520851e868?auto=format&fit=crop&q=80&w=1200", "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1200", "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=1200", "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&q=80&w=1200"]'><img src="https://images.unsplash.com/photo-1488229297570-58520851e868?auto=format&fit=crop&q=80&w=1200" class="vault-img absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-100 transition-opacity duration-700" alt="Tech Revolution preview"><div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div><div class="absolute bottom-8 left-6 right-6"><p class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-2">Social Reel</p><h4 class="text-xl font-black text-white leading-none">TECH REVOLUTION</h4></div></div>
+                <div class="vault-card glass w-72 aspect-[9/16] relative overflow-hidden group cursor-pointer flex-shrink-0" data-images='["https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=800", "https://images.unsplash.com/photo-1634128221889-82ed6efebfc3?auto=format&fit=crop&q=80&w=800"]'><img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&get=80&w=800" class="vault-img absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-100 transition-opacity duration-700"><div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div><div class="absolute bottom-8 left-6 right-6"><p class="text-accent font-bold text-[10px] tracking-[0.3em] uppercase mb-2">3D Render</p><h4 class="text-xl font-black text-white leading-none">CYBER PUNK UI</h4></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-24 px-6 border-y border-white/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12">
+            <div class="text-center group">
+                <p class="text-5xl font-extrabold mb-3 group-hover:text-accent transition tracking-tighter">4K</p>
+                <p class="text-gray-500 text-xs tracking-[0.3em] uppercase font-bold">Resolution Standard</p>
+            </div>
+            <div class="text-center group">
+                <p class="text-5xl font-extrabold mb-3 group-hover:text-accent transition tracking-tighter">ZERO</p>
+                <p class="text-gray-500 text-xs tracking-[0.3em] uppercase font-bold">Quality Compromise</p>
+            </div>
+            <div class="text-center group">
+                <p class="text-5xl font-extrabold mb-3 group-hover:text-accent transition tracking-tighter">100%</p>
+                <p class="text-gray-500 text-xs tracking-[0.3em] uppercase font-bold">Custom Creative</p>
+            </div>
+            <div class="text-center group">
+                <p class="text-5xl font-extrabold mb-3 group-hover:text-accent transition flex items-center justify-center gap-1">
+                    24<span class="text-3xl text-accent/60">/</span>7
+                </p>
+                <p class="text-gray-500 text-xs tracking-[0.3em] uppercase font-bold">Direct Access</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-5xl md:text-7xl font-extrabold mb-8 tracking-tighter">Full-Stack Creative <br/><span class="text-accent">Ecosystem.</span></h2>
+                    <p class="text-gray-400 text-lg leading-relaxed font-light">We don't just provide services; we build high-converting assets that define your brand's digital identity across all platforms.</p>
+                </div>
+                <div class="pb-2">
+                    <div class="flex items-center gap-4 text-accent uppercase font-bold tracking-widest text-xs">
+                        Our Expertise <div class="w-20 h-[1px] bg-accent/30"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="services-wrap services-stagger">
+                <!-- Video Editing -->
+                <a href="https://www.instagram.com/maxxed_studio/" target="_blank" class="block glass p-10 card-hover transition-all duration-500 group cursor-pointer flex flex-col">
+                    <div class="w-20 h-20 bg-black border border-accent/30 rounded-[32px] flex items-center justify-center mb-10 group-hover:border-accent group-hover:shadow-[0_0_40px_rgba(251,191,36,0.4)] transition-all duration-500">
+                        <i class="fas fa-clapperboard text-4xl text-accent group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 tracking-tight">Viral Editing</h3>
+                    <ul class="space-y-4 text-gray-400 mb-10 font-light">
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Retention-Focused Cuts</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Cinematic Color Grading</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Custom Soundscapes</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Dynamic AI Subtitles</li>
+                    </ul>
+                    <div class="inline-flex items-center gap-3 px-6 py-3 border border-accent/50 rounded-xl text-accent font-bold group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-500 tracking-widest text-xs uppercase shadow-[0_0_20px_rgba(251,191,36,0.2)] group-hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
+                        EXPLORE <i class="fas fa-arrow-right-long transition-transform group-hover:translate-x-2"></i>
+                    </div>
+                </a>
+
+                <!-- 3D & Graphics -->
+                <a href="https://www.instagram.com/maxxed_studio/" target="_blank" class="block glass p-10 card-hover transition-all duration-500 group border-accent/20 cursor-pointer flex flex-col">
+                    <div class="w-20 h-20 bg-black border border-accent/30 rounded-[32px] flex items-center justify-center mb-10 group-hover:border-accent group-hover:shadow-[0_0_40px_rgba(251,191,36,0.4)] transition-all duration-500">
+                        <i class="fas fa-cube text-4xl text-accent group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 tracking-tight">3D Creation</h3>
+                    <ul class="space-y-4 text-gray-400 mb-10 font-light">
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Hyper-Real Product Renders</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Character Design & Rigging</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> 3D Environments</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Motion Graphics UX</li>
+                    </ul>
+                    <div class="inline-flex items-center gap-3 px-6 py-3 border border-accent/50 rounded-xl text-accent font-bold group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-500 tracking-widest text-xs uppercase shadow-[0_0_20px_rgba(251,191,36,0.2)] group-hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
+                        EXPLORE <i class="fas fa-arrow-right-long transition-transform group-hover:translate-x-2"></i>
+                    </div>
+                </a>
+
+                <!-- Social Growth -->
+                <a href="https://www.instagram.com/maxxed_studio/" target="_blank" class="block glass p-10 card-hover transition-all duration-500 group cursor-pointer flex flex-col">
+                    <div class="w-20 h-20 bg-black border border-accent/30 rounded-[32px] flex items-center justify-center mb-10 group-hover:border-accent group-hover:shadow-[0_0_40px_rgba(251,191,36,0.4)] transition-all duration-500">
+                        <i class="fas fa-rocket text-4xl text-accent group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 tracking-tight">Rapid Growth</h3>
+                    <ul class="space-y-4 text-gray-400 mb-10 font-light">
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Multi-Platform Scaling</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Audience Intelligence</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Conversion Funnels</li>
+                    </ul>
+                    <div class="inline-flex items-center gap-3 px-6 py-3 border border-accent/50 rounded-xl text-accent font-bold group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-500 tracking-widest text-xs uppercase shadow-[0_0_20px_rgba(251,191,36,0.2)] group-hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
+                        EXPLORE <i class="fas fa-arrow-right-long transition-transform group-hover:translate-x-2"></i>
+                    </div>
+                </a>
+
+                <!-- Brand Identity -->
+                <a href="https://www.instagram.com/maxxed_studio/" target="_blank" class="block glass p-10 card-hover transition-all duration-500 group cursor-pointer flex flex-col">
+                    <div class="w-20 h-20 bg-black border border-accent/30 rounded-[32px] flex items-center justify-center mb-10 group-hover:border-accent group-hover:shadow-[0_0_40px_rgba(251,191,36,0.4)] transition-all duration-500">
+                        <i class="fas fa-palette text-4xl text-accent group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 tracking-tight">Brand Identity</h3>
+                    <ul class="space-y-4 text-gray-400 mb-10 font-light">
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Logo & Visual Systems</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Motion Brand Kits</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Typography & Color Theory</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Social Media Branding</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Rebranding Strategy</li>
+                    </ul>
+                    <div class="inline-flex items-center gap-3 px-6 py-3 border border-accent/50 rounded-xl text-accent font-bold group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-500 tracking-widest text-xs uppercase shadow-[0_0_20px_rgba(251,191,36,0.2)] group-hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
+                        EXPLORE <i class="fas fa-arrow-right-long transition-transform group-hover:translate-x-2"></i>
+                    </div>
+                </a>
+
+                <!-- Content Strategy -->
+                <a href="https://www.instagram.com/maxxed_studio/" target="_blank" class="block glass p-10 card-hover transition-all duration-500 group cursor-pointer flex flex-col">
+                    <div class="w-20 h-20 bg-black border border-accent/30 rounded-[32px] flex items-center justify-center mb-10 group-hover:border-accent group-hover:shadow-[0_0_40px_rgba(251,191,36,0.4)] transition-all duration-500">
+                        <i class="fas fa-bullseye text-4xl text-accent group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 tracking-tight">Content Strategy</h3>
+                    <ul class="space-y-4 text-gray-400 mb-10 font-light">
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> High-Impact Content Planning</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Platform-Specific Formats</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Hook & Story Frameworks</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Creator Growth Playbooks</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-circle-check text-accent text-xs"></i> Analytics-Driven Optimization</li>
+                    </ul>
+                    <div class="inline-flex items-center gap-3 px-6 py-3 border border-accent/50 rounded-xl text-accent font-bold group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-500 tracking-widest text-xs uppercase shadow-[0_0_20px_rgba(251,191,36,0.2)] group-hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
+                        EXPLORE <i class="fas fa-arrow-right-long transition-transform group-hover:translate-x-2"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Growth Section (Solid background for impact) -->
+    <section id="growth" class="py-32 px-6 bg-accent relative overflow-hidden z-20">
+        <!-- VFX Background Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="particle" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="top: 40%; left: 25%; animation-delay: 0.5s;"></div>
+            <div class="particle" style="top: 60%; left: 80%; animation-delay: 1s;"></div>
+            <div class="particle" style="top: 30%; left: 70%; animation-delay: 1.5s;"></div>
+            <div class="particle" style="top: 80%; left: 40%; animation-delay: 2s;"></div>
+            <div class="particle" style="top: 15%; left: 90%; animation-delay: 2.5s;"></div>
+        </div>
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="data-stream" style="left: 10%;"></div>
+            <div class="data-stream" style="left: 30%;"></div>
+            <div class="data-stream" style="left: 50%;"></div>
+            <div class="data-stream" style="left: 70%;"></div>
+            <div class="data-stream" style="left: 90%;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="text-black reveal-3d" id="growth-text">
+                    <h2 class="text-5xl md:text-7xl font-extrabold mb-10 leading-[0.9] tracking-tighter glitch-hover">Velocity <br/>Is Our Language.</h2>
+                    <p class="text-black/70 text-xl mb-12 font-medium leading-relaxed">Most studios edit for looks. We edit for retention. Our methodology ensures your message doesn't just reach people—it sticks.</p>
+                    <div class="space-y-8">
+                        <div class="flex gap-6 items-start growth-card-3d p-4 rounded-2xl hover:bg-black/5 transition-all">
+                            <div class="bg-black text-accent p-8 rounded-3xl shadow-[0_0_50px_rgba(251,191,36,0.2)] vfx-glow border border-accent/20">
+                                <i class="fas fa-clapperboard text-4xl text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-3xl tracking-tight mb-2">Proprietary Hook Library</h4>
+                                <p class="text-black/60 font-medium text-lg leading-relaxed">Access to over 1,000+ data-proven opening sequences.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start growth-card-3d p-4 rounded-2xl hover:bg-black/5 transition-all">
+                            <div class="bg-black text-accent p-8 rounded-3xl shadow-[0_0_50px_rgba(251,191,36,0.2)] vfx-glow border border-accent/20">
+                                <i class="fas fa-wave-square text-4xl text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-3xl tracking-tight mb-2">Psychological Pacing</h4>
+                                <p class="text-black/60 font-medium text-lg leading-relaxed">Framerate and sound modulation optimized for dopaminergic response.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative reveal-3d" id="growth-chart">
+                    <!-- Holographic Frame -->
+                    <div class="absolute -inset-4 rounded-[56px] bg-gradient-to-br from-black/20 to-transparent"></div>
+                    <div class="bg-black rounded-[48px] p-10 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border border-white/10 vfx-scanline relative overflow-hidden growth-card-3d">
+                        <!-- Shimmer Overlay -->
+                        <div class="absolute inset-0 vfx-shimmer rounded-[48px] pointer-events-none"></div>
+                        
+                        <div class="space-y-8 relative z-10">
+                            <div class="flex justify-between items-center border-b border-white/10 pb-6">
+                                <div class="text-accent font-bold tracking-widest text-xs flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+                                    LIVE PERFORMANCE METRICS
+                                </div>
+                                <div class="bg-accent/10 text-accent px-4 py-1 rounded-full text-xs font-bold vfx-hologram">ACTIVE</div>
+                            </div>
+                            <div class="h-72 flex items-end gap-4 px-2" id="chart-bars">
+                                <div class="bg-accent/20 w-full rounded-2xl hover:bg-accent transition-all duration-500 cursor-pointer bar-animate" style="height: 20%; animation-delay: 0.1s;"></div>
+                                <div class="bg-accent/40 w-full rounded-2xl hover:bg-accent transition-all duration-500 cursor-pointer bar-animate" style="height: 40%; animation-delay: 0.2s;"></div>
+                                <div class="bg-accent/60 w-full rounded-2xl hover:bg-accent transition-all duration-500 cursor-pointer bar-animate" style="height: 60%; animation-delay: 0.3s;"></div>
+                                <div class="bg-accent/80 w-full rounded-2xl hover:bg-accent transition-all duration-500 cursor-pointer bar-animate" style="height: 83%; animation-delay: 0.4s;"></div>
+                                <div class="bg-accent w-full rounded-2xl shadow-[0_0_30px_rgba(251,191,36,0.5)] bar-animate vfx-glow" style="height: 100%; animation-delay: 0.5s;"></div>
+                                <div class="bg-white w-full rounded-2xl bar-animate" style="height: 95%; animation-delay: 0.6s;"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
+                                <div class="growth-card-3d p-3 rounded-xl">
+                                    <p class="text-gray-500 text-[10px] uppercase font-bold tracking-widest mb-1">Avg Watch Time</p>
+                                    <p class="text-3xl font-extrabold text-accent">+82%</p>
+                                </div>
+                                <div class="growth-card-3d p-3 rounded-xl">
+                                    <p class="text-gray-500 text-[10px] uppercase font-bold tracking-widest mb-1">Click-Through</p>
+                                    <p class="text-3xl font-extrabold text-white">14.8%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-32 px-6 relative overflow-hidden">
+        <!-- VFX Background -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-accent/5 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-accent/5 rounded-full blur-[120px]"></div>
+            <div class="particle" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+            <div class="particle" style="top: 30%; left: 95%; animation-delay: 1s;"></div>
+            <div class="particle" style="top: 70%; left: 15%; animation-delay: 2s;"></div>
+            <div class="particle" style="top: 85%; left: 85%; animation-delay: 3s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-24 reveal-3d" id="pricing-header">
+                <h2 class="text-5xl md:text-7xl font-extrabold mb-8 tracking-tighter glitch-hover">Transparent <span class="text-accent">Pricing.</span></h2>
+                <p class="text-gray-500 max-w-xl mx-auto font-light text-lg">Scale at your own pace with our results-driven subscription models.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Basic -->
+                <div class="glass p-12 flex flex-col h-full border-white/5 hover:border-accent/30 transition-all duration-500 group pricing-card-3d relative overflow-hidden reveal-3d" style="transition-delay: 0.1s;">
+                    <!-- Holographic corner -->
+                    <div class="absolute top-0 left-0 w-24 h-24 bg-gradient-to-br from-accent/10 to-transparent"></div>
+                    <div class="flex items-center gap-3 mb-4 relative z-10">
+                        <div class="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-seedling text-accent text-xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold tracking-tight">Basic</h3>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-8 font-medium relative z-10">Perfect for new creators / small businesses</p>
+                    <div class="mb-10 border-b border-white/10 pb-8 relative z-10">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-bold text-gray-500">₹</span>
+                            <span class="text-6xl font-extrabold group-hover:text-accent transition-colors duration-300">9,999</span>
+                        </div>
+                        <span class="text-gray-500 font-medium text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-12 flex-grow relative z-10">
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center group-hover/item:bg-accent transition-colors">
+                                <i class="fas fa-check text-accent group-hover/item:text-black text-xs transition-colors"></i>
+                            </div>
+                            <span><strong class="text-white">8</strong> Reels</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center group-hover/item:bg-accent transition-colors">
+                                <i class="fas fa-check text-accent group-hover/item:text-black text-xs transition-colors"></i>
+                            </div>
+                            <span><strong class="text-white">4</strong> Stories</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center group-hover/item:bg-accent transition-colors">
+                                <i class="fas fa-check text-accent group-hover/item:text-black text-xs transition-colors"></i>
+                            </div>
+                            <span><strong class="text-white">2</strong> Carousels</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center group-hover/item:bg-accent transition-colors">
+                                <i class="fas fa-check text-accent group-hover/item:text-black text-xs transition-colors"></i>
+                            </div>
+                            <span>Basic Editing</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center group-hover/item:bg-accent transition-colors">
+                                <i class="fas fa-check text-accent group-hover/item:text-black text-xs transition-colors"></i>
+                            </div>
+                            <span><strong class="text-white">1</strong> Brand Logo</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center group-hover/item:bg-accent transition-colors">
+                                <i class="fas fa-check text-accent group-hover/item:text-black text-xs transition-colors"></i>
+                            </div>
+                            <span>Account Audit</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/919819011269?text=Hi%20maXxed%20Studio,%20I%20want%20to%20get%20started%20with%20the%20BASIC%20plan.%20Platform:%20Goal:" target="_blank" class="block w-full text-center py-5 glass border-white/10 hover:bg-accent hover:text-black font-extrabold rounded-2xl transition-all duration-500 group-hover:border-accent relative z-10 hover:scale-105">GET STARTED</a>
+                </div>
+
+                <!-- Standard -->
+                <div class="glass p-12 flex flex-col h-full border-accent relative transform md:scale-105 z-10 shadow-[0_40px_80px_-20px_rgba(251,191,36,0.3)] bg-gradient-to-b from-accent/5 to-transparent pricing-card-3d overflow-hidden reveal-3d vfx-scanline vfx-sweep" style="transition-delay: 0.2s;">
+                    <!-- Additional VFX Particles -->
+                    <div class="absolute top-10 left-10 w-2 h-2 bg-accent rounded-full animate-ping"></div>
+                    <div class="absolute bottom-10 right-10 w-2 h-2 bg-accent rounded-full animate-ping" style="animation-delay: 1s"></div>
+                    
+                    <!-- VFX Shimmer -->
+                    <div class="absolute inset-0 vfx-shimmer pointer-events-none"></div>
+                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-accent text-black text-[10px] font-black px-6 py-2 rounded-full uppercase tracking-[0.2em] shadow-xl flex items-center gap-2 vfx-glow z-20">
+                        <i class="fas fa-fire"></i> Most Popular
+                    </div>
+                    <div class="flex items-center gap-3 mb-4 relative z-10">
+                        <div class="w-12 h-12 bg-accent rounded-2xl flex items-center justify-center vfx-glow">
+                            <i class="fas fa-rocket text-black text-xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold tracking-tight">Standard</h3>
+                    </div>
+                    <p class="text-accent text-sm mb-8 font-medium italic relative z-10">Our Most Popular Plan</p>
+                    <div class="mb-10 border-b border-accent/30 pb-8 relative z-10">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-bold text-accent">₹</span>
+                            <span class="text-6xl font-extrabold text-accent">24,999</span>
+                        </div>
+                        <span class="text-gray-500 font-medium text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-12 flex-grow relative z-10">
+                        <li class="flex items-center gap-3 text-gray-200 hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center">
+                                <i class="fas fa-bolt text-black text-xs"></i>
+                            </div>
+                            <span><strong class="text-white">12</strong> Reels</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200 hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center">
+                                <i class="fas fa-bolt text-black text-xs"></i>
+                            </div>
+                            <span><strong class="text-white">8</strong> Carousels</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200 hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center">
+                                <i class="fas fa-bolt text-black text-xs"></i>
+                            </div>
+                            <span><strong class="text-white">8</strong> Stories</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200 hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center">
+                                <i class="fas fa-bolt text-black text-xs"></i>
+                            </div>
+                            <span>Full Editing + Captions</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200 hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center">
+                                <i class="fas fa-bolt text-black text-xs"></i>
+                            </div>
+                            <span>Custom Templates</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200 hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center">
+                                <i class="fas fa-bolt text-black text-xs"></i>
+                            </div>
+                            <span>Monthly Analytics</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200 hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center">
+                                <i class="fas fa-bolt text-black text-xs"></i>
+                            </div>
+                            <span>Content Calendar</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200 hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center">
+                                <i class="fas fa-bolt text-black text-xs"></i>
+                            </div>
+                            <span>Full Page Management</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/919819011269?text=Hi%20maXxed%20Studio,%20I%20am%20interested%20in%20the%20STANDARD%20plan.%20Platform:%20Goal:%20Budget%20Range:" target="_blank" class="block w-full text-center py-5 bg-accent hover:bg-white text-black font-extrabold rounded-2xl transition-all duration-500 shadow-[0_10px_30px_rgba(251,191,36,0.3)] relative z-10 hover:scale-105">GO STANDARD</a>
+                </div>
+
+                <!-- Premium -->
+                <div class="glass p-12 flex flex-col h-full border-white/5 hover:border-accent/30 transition-all duration-500 group pricing-card-3d relative overflow-hidden reveal-3d" style="transition-delay: 0.3s;">
+                    <!-- Holographic effects -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-accent/10 to-transparent"></div>
+                    <div class="flex items-center gap-3 mb-4 relative z-10">
+                        <div class="w-12 h-12 bg-gradient-to-br from-accent to-yellow-300 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 group-hover:rotate-12">
+                            <i class="fas fa-crown text-black text-xl"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold tracking-tight">Premium</h3>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-8 font-medium relative z-10">For serious creators & businesses</p>
+                    <div class="mb-10 border-b border-white/10 pb-8 relative z-10">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-bold text-gray-500">₹</span>
+                            <span class="text-6xl font-extrabold group-hover:text-accent transition-colors duration-300">34,999</span>
+                        </div>
+                        <span class="text-gray-500 font-medium text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-4 mb-12 flex-grow relative z-10">
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-accent to-yellow-300 flex items-center justify-center">
+                                <i class="fas fa-star text-black text-xs"></i>
+                            </div>
+                            <span><strong class="text-white">20</strong> Reels</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-accent to-yellow-300 flex items-center justify-center">
+                                <i class="fas fa-star text-black text-xs"></i>
+                            </div>
+                            <span>Full Page Management</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-accent to-yellow-300 flex items-center justify-center">
+                                <i class="fas fa-star text-black text-xs"></i>
+                            </div>
+                            <span>Script + Hooks</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-accent to-yellow-300 flex items-center justify-center">
+                                <i class="fas fa-star text-black text-xs"></i>
+                            </div>
+                            <span>Ads Setup + Boosting</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-accent to-yellow-300 flex items-center justify-center">
+                                <i class="fas fa-star text-black text-xs"></i>
+                            </div>
+                            <span>1-on-1 Growth Consultation</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-accent to-yellow-300 flex items-center justify-center">
+                                <i class="fas fa-star text-black text-xs"></i>
+                            </div>
+                            <span>Monetization Plan</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300 group/item hover:translate-x-2 transition-transform">
+                            <div class="w-6 h-6 rounded-full bg-gradient-to-br from-accent to-yellow-300 flex items-center justify-center">
+                                <i class="fas fa-star text-black text-xs"></i>
+                            </div>
+                            <span>Brand Kit <span class="text-gray-500">(Logo + Colors + Templates)</span></span>
+                        </li>
+                    </ul>
+                    <a href="contact-sales.html" target="_blank" class="block w-full text-center py-5 glass border-white/10 hover:bg-accent hover:text-black font-extrabold rounded-2xl transition-all duration-500 group-hover:border-accent relative z-10 hover:scale-105">GO PREMIUM</a>
+                </div>
+            </div>
+
+            <!-- Pricing Note -->
+            <div class="mt-16 text-center">
+                <p class="text-gray-500 text-sm">All plans include <span class="text-accent font-semibold">unlimited revisions</span> and <span class="text-accent font-semibold">24/7 support</span>. Custom enterprise packages available.</p>
+                <div class="mt-8 flex justify-center gap-6 flex-wrap">
+                    <div class="flex items-center gap-2 text-gray-400 text-sm">
+                        <i class="fas fa-shield-check text-accent"></i>
+                        <span>Money-Back Guarantee</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 text-sm">
+                        <i class="fas fa-clock text-accent"></i>
+                        <span>Cancel Anytime</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-400 text-sm">
+                        <i class="fas fa-headset text-accent"></i>
+                        <span>Priority Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-32 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-20 mb-20">
+                <div class="col-span-2 space-y-10">
+                    <div class="text-3xl font-bold tracking-tighter flex items-center gap-3 brand-font">
+                        <div class="w-10 h-10 bg-black rounded-xl flex items-center justify-center border border-accent/30 shadow-[0_0_18px_rgba(251,191,36,0.22)]">
+                            <img src="https://i.ibb.co/JjNJCKJJ/Logo-No-BG.png" alt="maXxed Studio logo" class="w-7 h-7 object-contain" />
+                        </div>
+                        maXxed <span class="text-gray-500 font-light">Studio</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-accent/10 rounded-xl flex-shrink-0 flex items-center justify-center border border-accent/20">
+                            <i class="fas fa-handshake text-2xl text-accent"></i>
+                        </div>
+                        <p class="text-gray-500 max-w-md leading-relaxed text-lg font-light">
+                            The ultimate destination for brands that refuse to be average. We provide the tools, the talent, and the data to ensure your vision is maXxed out.
+                        </p>
+                    </div>
+                    <div class="flex gap-6">
+                        <a href="https://wa.me/" target="_blank" class="w-12 h-12 glass flex items-center justify-center hover:text-accent hover:border-accent transition-all duration-500 rounded-xl"><i class="fab fa-whatsapp text-xl text-white"></i></a>
+                        <a href="https://www.instagram.com/maxxed_studio/" target="_blank" class="w-12 h-12 glass flex items-center justify-center hover:text-accent hover:border-accent transition-all duration-500 rounded-xl"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="https://www.linkedin.com/in/maxxed-studio-6a3b30394/" target="_blank" rel="noopener" class="w-12 h-12 glass flex items-center justify-center hover:text-accent hover:border-accent transition-all duration-500 rounded-xl"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="https://www.youtube.com/channel/UCJJtZ6fUZ70YalldF4TtiPg" target="_blank" class="w-12 h-12 glass flex items-center justify-center hover:text-accent hover:border-accent transition-all duration-500 rounded-xl"><i class="fab fa-youtube text-xl"></i></a>
+                        <a href="https://x.com/Maxxed_Studio_" target="_blank" rel="noopener" class="w-12 h-12 glass flex items-center justify-center hover:text-accent hover:border-accent transition-all duration-500 rounded-xl"><i class="fab fa-twitter text-xl text-white"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-8 uppercase tracking-widest text-xs">Navigate</h4>
+                    <ul class="space-y-5 text-gray-500 font-medium">
+                        <li><a href="portfolio.html" class="hover:text-accent transition-all duration-300">Our Portfolio</a></li>
+                        <li><a href="services-page.html" class="hover:text-accent transition-all duration-300">Services</a></li>
+                        <li><a href="growth-engine.html" class="hover:text-accent transition-all duration-300">Growth Engine</a></li>
+                        <li><a href="pricing-models.html" class="hover:text-accent transition-all duration-300">Pricing Models</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-8 uppercase tracking-widest text-xs">Company</h4>
+                    <ul class="space-y-5 text-gray-500 font-medium">
+                        <li><a href="careers.html" target="_blank" class="hover:text-accent transition-all duration-300">Careers</a></li>
+                        <li><a href="contact-sales.html" target="_blank" class="hover:text-accent transition-all duration-300">Contact Sales</a></li>
+                        <li><a href="privacy-policy.html" target="_blank" class="hover:text-accent transition-all duration-300">Privacy Policy</a></li>
+                        <li><a href="terms-of-use.html" target="_blank" class="hover:text-accent transition-all duration-300">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-gray-600 text-sm font-medium tracking-wide">
+                    &copy; 2024 maXxed Studio. MAXXED QUALITY, MAXXED GROWTH.
+                </p>
+                <div class="flex items-center gap-8 text-accent text-xs font-bold tracking-widest">
+                    <span><i class="fas fa-globe mr-2"></i>RULING ALL OVER THE WORLD</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </div> <!-- Close perspective-container -->
+
+    <script src="assets/js/main.js" defer></script>
+    <script src="//code.tidio.co/4qaa8cgwgx3uutqvo63gszbgfutldlyl.js" async></script>
+</body>
+</html>
